@@ -7,42 +7,45 @@ interface SearchBarProps {
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
     const handleSubmit = (formData: FormData) => {
-        const query = formData.get("query") as string;
+        const query = (formData.get("query") as string).trim();
 
-        if (!query.trim()) {
-            toast.error("Please enter your search query.");
-            return;
+        if (!query) {
+        toast.error("Please enter your search query.");
+        return;
         }
 
-    onSubmit(query.trim());
+        onSubmit(query);
+
+        (document.getElementById("search-form") as HTMLFormElement | null)?.reset();
     };
 
     return (
-    <header className={styles.header}>
-        <div className={styles.container}>
-            <a
+        <header className={styles.header}>
+            <div className={styles.container}>
+                <a
                 className={styles.link}
                 href="https://www.themoviedb.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 >
                 Powered by TMDB
-            </a>
+                </a>
 
-            <form className={styles.form} action={handleSubmit}>
-                <input
-                    className={styles.input}
-                    type="text"
-                    name="query"
-                    autoComplete="off"
-                    placeholder="Search movies..."
-                    autoFocus
-                />
-                <button className={styles.button} type="submit">
-                    Search
-                </button>
-            </form>
-        </div>
-    </header>
+                <form id="search-form" className={styles.form} action={handleSubmit}>
+                    <input
+                        className={styles.input}
+                        type="text"
+                        name="query"
+                        autoComplete="off"
+                        placeholder="Search movies..."
+                        autoFocus
+                    />
+                    <button className={styles.button} type="submit">
+                        Search
+                    </button>
+                </form>
+            </div>
+        </header>
     );
 }
+
